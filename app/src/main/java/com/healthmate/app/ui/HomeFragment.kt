@@ -9,6 +9,7 @@ import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.chip.Chip
 import com.healthmate.app.R
 import com.healthmate.app.data.HealthEntry
@@ -36,10 +37,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
 
-        // FAB setup
-        view.findViewById<FloatingActionButton>(R.id.fabAdd).setOnClickListener {
-            showAddEditDialog(null)
-        }
+        // Shared FAB setup in onResume
 
         // Filter chips
         view.findViewById<Chip>(R.id.chipAllTime).setOnClickListener { healthViewModel.setFilterPeriod(FilterPeriod.ALL_TIME) }
@@ -103,39 +101,44 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val totals = healthViewModel.todayTotals.value ?: return@observe
             if (goal != null) {
                 updateProgressUI(view, totals, goal)
+                
+                // Enable Edit Button
+                view.findViewById<ImageButton>(R.id.buttonEditGoal).apply {
+                    visibility = View.VISIBLE
+                    setOnClickListener {
+                        val intent = Intent(requireContext(), SettingsActivity::class.java)
+                        intent.putExtra("EDIT_GOAL_ID", goal.id)
+                        startActivity(intent)
+                    }
+                }
+            } else {
+                 view.findViewById<ImageButton>(R.id.buttonEditGoal).visibility = View.GONE
             }
         }
     }
 
     private fun updateProgressUI(view: View, totals: com.healthmate.app.data.DailyTotals, goal: com.healthmate.app.data.GoalEntry) {
-        val todaySteps = view.findViewById<TextView>(R.id.todaySteps)
-        val progressSteps = view.findViewById<ProgressBar>(R.id.progressSteps)
+        val todaySteps = view.findViewById<TextView>(R.id.textStepsProgress)
+        val progressSteps = view.findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(R.id.progressSteps)
         
         val stepsProgress = healthViewModel.calculateProgress(totals.totalSteps, goal.stepsGoal)
-        todaySteps.text = "Today: ${totals.totalSteps} / ${goal.stepsGoal}"
+        todaySteps.text = "${totals.totalSteps} / ${goal.stepsGoal}"
         progressSteps.progress = stepsProgress
-        progressSteps.progressTintList = android.content.res.ColorStateList.valueOf(
-            getProgressColor(healthViewModel.getProgressColorState(stepsProgress))
-        )
-        
-        // Similar updates for Water, Sleep, Calories...
+
+        // Water
         val waterProgress = healthViewModel.calculateProgress(totals.totalWater, goal.waterGoal)
-        view.findViewById<TextView>(R.id.todayWater).text = "Today: ${totals.totalWater} / ${goal.waterGoal} ml"
-        val pWater = view.findViewById<ProgressBar>(R.id.progressWater)
-        pWater.progress = waterProgress
-        pWater.progressTintList = android.content.res.ColorStateList.valueOf(getProgressColor(healthViewModel.getProgressColorState(waterProgress)))
+        view.findViewById<TextView>(R.id.textWaterProgress).text = "${totals.totalWater} / ${goal.waterGoal} ml"
+        view.findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(R.id.progressWater).progress = waterProgress
 
+        // Sleep
         val sleepProgress = healthViewModel.calculateProgress(totals.totalSleep, goal.sleepGoal)
-        view.findViewById<TextView>(R.id.todaySleep).text = "Today: ${"%.1f".format(totals.totalSleep)} / ${goal.sleepGoal} hrs"
-        val pSleep = view.findViewById<ProgressBar>(R.id.progressSleep)
-        pSleep.progress = sleepProgress
-        pSleep.progressTintList = android.content.res.ColorStateList.valueOf(getProgressColor(healthViewModel.getProgressColorState(sleepProgress)))
+        view.findViewById<TextView>(R.id.textSleepProgress).text = "${"%.1f".format(totals.totalSleep)} / ${goal.sleepGoal} hrs"
+        view.findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(R.id.progressSleep).progress = sleepProgress
 
+        // Calories
         val calProgress = healthViewModel.calculateProgress(totals.totalCalories, goal.caloriesGoal)
-        view.findViewById<TextView>(R.id.todayCalories).text = "Today: ${totals.totalCalories} / ${goal.caloriesGoal}"
-        val pCal = view.findViewById<ProgressBar>(R.id.progressCalories)
-        pCal.progress = calProgress
-        pCal.progressTintList = android.content.res.ColorStateList.valueOf(getProgressColor(healthViewModel.getProgressColorState(calProgress)))
+        view.findViewById<TextView>(R.id.textCaloriesProgress).text = "${totals.totalCalories} / ${goal.caloriesGoal}"
+        view.findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(R.id.progressCalories).progress = calProgress
     }
 
     private fun getProgressColor(state: Int): Int {
@@ -145,31 +148,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             else -> requireContext().getColor(android.R.color.holo_red_dark)
         }
     }
-
-    private fun showAddEditDialog(entry: HealthEntry?) {
-        val dialog = AddEditHealthEntryDialog(entry) { date, weight, steps, water, sleep, calories, mood, notes ->
-            if (entry == null) {
-                val newEntry = HealthEntry(0, date, weight, steps, water, sleep, calories, mood, notes)
-                healthViewModel.insert(newEntry)
-            } else {
-                 val updatedEntry = entry.copy(
-                    date = date,
-                    weight = weight,
-                    steps = steps,
-                    waterIntake = water,
-                    sleep = sleep,
-                    calories = calories,
-                    mood = mood,
-                    notes = notes
-                )
-                healthViewModel.update(updatedEntry)
-            }
-        }
-        dialog.show(parentFragmentManager, "AddEditHealthEntryDialog")
-    }
     
     override fun onResume() {
         super.onResume()
         healthViewModel.refreshTodayData()
+    }
+
+    private fun showAddEditDialog(entry: HealthEntry?) {
+        val bundle = android.os.Bundle().apply {
+            putParcelable("healthEntry", entry)
+        }
+        findNavController().navigate(R.id.dialog_add_edit_health_entry, bundle)
     }
 }

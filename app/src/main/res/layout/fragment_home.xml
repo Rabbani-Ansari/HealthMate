@@ -68,6 +68,255 @@
                     app:tint="@color/md_theme_light_outline" />
             </LinearLayout>
 
+            <!-- Today's Goals Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Today's Goals"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_theme_light_onBackground" />
+                        
+                    <ImageButton
+                        android:id="@+id/buttonEditGoal"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_settings_24px"
+                        android:padding="8dp"
+                        app:tint="@color/md_theme_light_primary"
+                        android:contentDescription="Edit Current Goal" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/md_theme_light_surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="@color/md_theme_light_outlineVariant"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <!-- Steps Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginBottom="16dp">
+                            
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/footprint"
+                                    app:tint="#FF8A00" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Steps"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/md_theme_light_onSurface" 
+                                    android:textStyle="bold"/>
+
+                                <TextView
+                                    android:id="@+id/textStepsProgress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 / 10000"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="@color/md_theme_light_onSurfaceVariant" />
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressSteps"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:trackCornerRadius="4dp"
+                                app:indicatorColor="#FF8A00"
+                                app:trackColor="#FFE0B2"
+                                android:progress="0" 
+                                app:trackThickness="8dp"/>
+                        </LinearLayout>
+
+                        <!-- Water Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginBottom="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_water"
+                                    app:tint="#007AFF" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Water"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/md_theme_light_onSurface"
+                                    android:textStyle="bold"/>
+
+                                <TextView
+                                    android:id="@+id/textWaterProgress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 / 2000 ml"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="@color/md_theme_light_onSurfaceVariant" />
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressWater"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:trackCornerRadius="4dp"
+                                app:indicatorColor="#007AFF"
+                                app:trackColor="#C6E5FF"
+                                android:progress="0"
+                                app:trackThickness="8dp" />
+                        </LinearLayout>
+
+                        <!-- Sleep Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginBottom="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_sleep"
+                                    app:tint="#7C5CFF" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Sleep"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/md_theme_light_onSurface"
+                                    android:textStyle="bold"/>
+
+                                <TextView
+                                    android:id="@+id/textSleepProgress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 / 8 hrs"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="@color/md_theme_light_onSurfaceVariant" />
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressSleep"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:trackCornerRadius="4dp"
+                                app:indicatorColor="#7C5CFF"
+                                app:trackColor="#EADDFF"
+                                android:progress="0"
+                                app:trackThickness="8dp"/>
+                        </LinearLayout>
+
+                        <!-- Calories Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="8dp">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/local_fire_department_24px"
+                                    app:tint="#FF6B00" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Calories"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/md_theme_light_onSurface"
+                                    android:textStyle="bold"/>
+
+                                <TextView
+                                    android:id="@+id/textCaloriesProgress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 / 2000"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="@color/md_theme_light_onSurfaceVariant" />
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressCalories"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:trackCornerRadius="4dp"
+                                app:indicatorColor="#FF6B00"
+                                app:trackColor="#FFE0B2"
+                                android:progress="0"
+                                app:trackThickness="8dp"/>
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
             <!-- Your Averages Section -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -173,7 +422,7 @@
                         <!-- Weight Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
                             android:layout_marginBottom="12dp"
@@ -189,12 +438,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/balance_24px"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#D5F2EA"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="@color/md_theme_light_primary" />
 
                                 <TextView
@@ -219,7 +468,7 @@
                         <!-- Steps Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:layout_marginBottom="12dp"
@@ -235,12 +484,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/footprint"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#FDE5C6"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="#FF8A00" />
 
                                 <TextView
@@ -259,25 +508,6 @@
                                     android:text="Avg Steps"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="@color/md_theme_light_outline" />
-
-                                <!-- Today's Progress -->
-                                <TextView
-                                    android:id="@+id/todaySteps"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    android:text="Today: 0 / 10000"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/md_theme_light_outline" />
-
-                                <ProgressBar
-                                    android:id="@+id/progressSteps"
-                                    style="?android:attr/progressBarStyleHorizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="4dp"
-                                    android:layout_marginTop="4dp"
-                                    android:max="100"
-                                    android:progress="0" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
@@ -292,7 +522,7 @@
                         <!-- Water Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
                             android:layout_marginBottom="12dp"
@@ -308,12 +538,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/ic_water"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#C6E5FF"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="#007AFF" />
 
                                 <TextView
@@ -332,32 +562,13 @@
                                     android:text="Avg Water"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="@color/md_theme_light_outline" />
-
-                                <!-- Today's Progress -->
-                                <TextView
-                                    android:id="@+id/todayWater"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    android:text="Today: 0 / 2000 ml"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/md_theme_light_outline" />
-
-                                <ProgressBar
-                                    android:id="@+id/progressWater"
-                                    style="?android:attr/progressBarStyleHorizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="4dp"
-                                    android:layout_marginTop="4dp"
-                                    android:max="100"
-                                    android:progress="0" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
                         <!-- Sleep Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:layout_marginBottom="12dp"
@@ -373,12 +584,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/ic_sleep"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#D9D1F5"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="#7C5CFF" />
 
                                 <TextView
@@ -397,25 +608,6 @@
                                     android:text="Avg Sleep"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="@color/md_theme_light_outline" />
-
-                                <!-- Today's Progress -->
-                                <TextView
-                                    android:id="@+id/todaySleep"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    android:text="Today: 0.0 / 8.0 hrs"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/md_theme_light_outline" />
-
-                                <ProgressBar
-                                    android:id="@+id/progressSleep"
-                                    style="?android:attr/progressBarStyleHorizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="4dp"
-                                    android:layout_marginTop="4dp"
-                                    android:max="100"
-                                    android:progress="0" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
@@ -430,7 +622,7 @@
                         <!-- Calories Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
                             app:cardBackgroundColor="#FFF4E8"
@@ -445,12 +637,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/local_fire_department_24px"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#FFE4C6"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="#FF6B00" />
 
                                 <TextView
@@ -469,32 +661,13 @@
                                     android:text="Avg Calories"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="@color/md_theme_light_outline" />
-
-                                <!-- Today's Progress -->
-                                <TextView
-                                    android:id="@+id/todayCalories"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    android:text="Today: 0 / 2000"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/md_theme_light_outline" />
-
-                                <ProgressBar
-                                    android:id="@+id/progressCalories"
-                                    style="?android:attr/progressBarStyleHorizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="4dp"
-                                    android:layout_marginTop="4dp"
-                                    android:max="100"
-                                    android:progress="0" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
                         <!-- Total Entries Card -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
-                            android:layout_height="150dp"
+                            android:layout_height="120dp"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             app:cardBackgroundColor="#F5F5F5"
@@ -509,12 +682,12 @@
                                 android:gravity="center">
 
                                 <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
                                     android:src="@drawable/description_24px"
                                     android:background="@drawable/circle_background"
                                     android:backgroundTint="#E0E0E0"
-                                    android:padding="8dp"
+                                    android:padding="6dp"
                                     app:tint="#616161" />
 
                                 <TextView
@@ -540,15 +713,5 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAdd"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:src="@android:drawable/ic_input_add"
-        app:tint="@color/white"
-        app:backgroundTint="@color/md_theme_light_primary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

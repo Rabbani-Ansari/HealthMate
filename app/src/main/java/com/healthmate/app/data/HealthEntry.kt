@@ -1,9 +1,11 @@
 package com.healthmate.app.data
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import java.util.Date
 
+@Parcelize
 @Entity(tableName = "health_entries")
 data class HealthEntry(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
@@ -15,4 +17,4 @@ data class HealthEntry(
     val calories: Int,
     val mood: String, // Awful, Bad, Okay, Good, Great
     val notes: String?
-)
+) : Parcelable

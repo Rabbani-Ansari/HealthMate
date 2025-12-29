@@ -36,10 +36,18 @@ class HistoryFragment : Fragment(R.layout.fragment_history) {
         
         // Reusing GoalsAdapter logic for now. 
         // In a real history we might want read-only, but ability to delete history is fine too.
-        adapter = GoalsAdapter { goal ->
-            // Delete support
-             healthViewModel.deleteGoal(goal)
-        }
+        adapter = GoalsAdapter(
+            onDeleteClick = { goal ->
+                // Delete support
+                healthViewModel.deleteGoal(goal)
+            },
+            onItemClick = { goal ->
+                // Maybe open details or edit? For now, we can link to SettingsActivity for editing
+                 val intent = Intent(requireContext(), SettingsActivity::class.java)
+                 intent.putExtra("EDIT_GOAL_ID", goal.id)
+                 startActivity(intent)
+            }
+        )
         
         recyclerView.adapter = adapter
         recyclerView.layoutManager = LinearLayoutManager(context)

@@ -24,6 +24,8 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var viewModel: HealthViewModel
     private lateinit var goalsAdapter: GoalsAdapter
     
+    private var editingGoalId: Long? = null
+    
     private var selectedGoalType = "DAILY"
     private var selectedStartDate: Long? = null
     private var selectedEndDate: Long? = null
@@ -43,6 +45,17 @@ class SettingsActivity : AppCompatActivity() {
         setupSaveButton()
         
         observeGoals()
+
+        // Check for edit intent from Home
+        val editGoalId = intent.getLongExtra("EDIT_GOAL_ID", -1L)
+        if (editGoalId != -1L) {
+             viewModel.allActiveGoals.observe(this) { goals ->
+                 val goalToEdit = goals.find { it.id == editGoalId }
+                 if (goalToEdit != null) {
+                     populateFormForEditing(goalToEdit)
+                 }
+             }
+        }
     }
     
     private fun setupToolbar() {
@@ -79,6 +92,12 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     private fun setupInputs() {
+        // Pre-fill defaults
+        binding.editStepsGoal.setText("10000")
+        binding.editWaterGoal.setText("2000")
+        binding.editSleepGoal.setText("8.0")
+        binding.editCaloriesGoal.setText("2000")
+
         // Dropdown for Week Days
         val days = resources.getStringArray(R.array.days_of_week)
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, days)
@@ -106,11 +125,15 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     private fun setupActiveGoalsList() {
-        goalsAdapter = GoalsAdapter { goal ->
-            // Delete confirmation? For now just delete
-            viewModel.deleteGoal(goal)
-            Toast.makeText(this, "Goal deleted", Toast.LENGTH_SHORT).show()
-        }
+        goalsAdapter = GoalsAdapter(
+            onDeleteClick = { goal ->
+                viewModel.deleteGoal(goal)
+                Toast.makeText(this, "Goal deleted", Toast.LENGTH_SHORT).show()
+            },
+            onItemClick = { goal ->
+                populateFormForEditing(goal)
+            }
+        )
         
         binding.recyclerGoals.apply {
             layoutManager = LinearLayoutManager(this@SettingsActivity)
@@ -121,19 +144,22 @@ class SettingsActivity : AppCompatActivity() {
     private fun observeGoals() {
         viewModel.allActiveGoals.observe(this) { goals ->
             goalsAdapter.submitList(goals)
-            
-            // Auto-populate daily defaults if migrating (should happen in VM, but nice to reflect here)
-            // Just clearing inputs on successful add is UI feedback enough
         }
     }
     
     private fun setupSaveButton() {
         binding.buttonSave.setOnClickListener {
+            android.util.Log.d("SettingsActivity", "Save button clicked")
             if (validateInputs()) {
-                val goal = createGoalFromInputs()
+                android.util.Log.d("SettingsActivity", "Validation passed")
+                val goal = createGoalFromInputs().copy(id = editingGoalId ?: 0L)
+                android.util.Log.d("SettingsActivity", "Creating/Updating goal: $goal")
                 viewModel.addGoal(goal)
-                Toast.makeText(this, "Goal Saved!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, if (editingGoalId != null) "Goal Updated!" else "Goal Saved!", Toast.LENGTH_SHORT).show()
                 resetInputs()
+            } else {
+                android.util.Log.e("SettingsActivity", "Validation failed")
+                Toast.makeText(this, "Please check input fields", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -214,14 +240,20 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     private fun resetInputs() {
-        // Optional: Keep values to allow easy variation creation?
-        // Or clear them. Let's clear name and custom fields, keep numeric values.
+        editingGoalId = null
+        binding.buttonSave.text = "Save Goal"
+        
         binding.editGoalName.text?.clear()
         selectedStartDate = null
         selectedEndDate = null
         binding.btnStartDate.text = "Start Date"
         binding.btnEndDate.text = "End Date"
-        // Don't clear selected day or type to allow rapid entry
+        
+        // Reset to defaults
+        binding.editStepsGoal.setText("10000")
+        binding.editWaterGoal.setText("2000")
+        binding.editSleepGoal.setText("8.0")
+        binding.editCaloriesGoal.setText("2000")
     }
 
     private fun showDatePicker(onDateSelected: (Long) -> Unit) {
@@ -245,5 +277,49 @@ class SettingsActivity : AppCompatActivity() {
     private fun formatDate(timestamp: Long): String {
         val sdf = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
         return sdf.format(java.util.Date(timestamp))
+    }
+
+    private fun populateFormForEditing(goal: com.healthmate.app.data.GoalEntry) {
+        editingGoalId = goal.id
+        binding.buttonSave.text = "Update Goal"
+
+        // Type
+        when (goal.type) {
+            "DAILY" -> binding.toggleGoalType.check(R.id.btnDaily)
+            "WEEKLY" -> binding.toggleGoalType.check(R.id.btnWeekly)
+            "CUSTOM" -> binding.toggleGoalType.check(R.id.btnCustom)
+        }
+
+        // Name
+        binding.editGoalName.setText(goal.name)
+
+        // Metrics
+        binding.editStepsGoal.setText(goal.stepsGoal.toString())
+        binding.editWaterGoal.setText(goal.waterGoal.toString())
+        binding.editSleepGoal.setText(goal.sleepGoal.toString())
+        binding.editCaloriesGoal.setText(goal.caloriesGoal.toString())
+
+        // Dates
+        selectedStartDate = goal.startDate
+        selectedEndDate = goal.endDate
+        binding.btnStartDate.text = formatDate(goal.startDate ?: 0L)
+        binding.btnEndDate.text = formatDate(goal.endDate ?: 0L)
+
+        // Day of Week
+        selectedDayOfWeek = goal.dayOfWeek
+        if (goal.dayOfWeek != null) {
+            // Spinner is 0-indexed, Calendar days are 1-based (Sun=1)
+            // So index = day - 1
+            // Check bounds just in case
+            val adapter = binding.dropdownDayOfWeek.adapter
+            if (adapter.count >= goal.dayOfWeek) {
+                 binding.dropdownDayOfWeek.setText(adapter.getItem(goal.dayOfWeek - 1).toString(), false)
+            }
+        }
+        
+        // Scroll to top
+        binding.root.findViewById<androidx.core.widget.NestedScrollView>(R.id.scrollView)?.smoothScrollTo(0, 0)
+        
+        Toast.makeText(this, "Editing: ${goal.name ?: "Goal"}", Toast.LENGTH_SHORT).show()
     }
 }

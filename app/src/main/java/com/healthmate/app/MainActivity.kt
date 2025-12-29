@@ -40,4 +40,5 @@ class MainActivity : AppCompatActivity() {
         // bottomNav is already defined above
         bottomNav.setupWithNavController(navController)
     }
+
 }

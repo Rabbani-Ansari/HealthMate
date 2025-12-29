@@ -6,8 +6,9 @@
     android:orientation="vertical"
     android:background="#F2F2F7">
 
-    <!-- Handle Bar for Bottom Sheet -->
+    <!-- Handle Bar -->
     <View
+        android:id="@+id/handleBar"
         android:layout_width="40dp"
         android:layout_height="4dp"
         android:layout_gravity="center_horizontal"
@@ -18,17 +19,18 @@
 
     <!-- Header -->
     <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp">
+        android:paddingBottom="12dp">
 
         <ImageButton
             android:id="@+id/buttonClose"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             android:contentDescription="Close"
@@ -39,7 +41,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="New Record"
+            android:text="New Health Record"
             android:textAlignment="center"
             android:textSize="17sp"
             android:textStyle="bold"
@@ -48,24 +50,56 @@
             android:letterSpacing="-0.01" />
 
         <Space
-            android:layout_width="44dp"
-            android:layout_height="44dp" />
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
     </LinearLayout>
 
-    <ScrollView
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxHeight="400dp"
-        android:paddingHorizontal="16dp"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:maxHeight="520dp"
+        android:fillViewport="false"
+        android:overScrollMode="never"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="16dp">
+            android:paddingHorizontal="16dp">
 
-            <!-- Date Section -->
+            <!-- Info Banner -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#E3F2FD"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Track your health journey! Fill at least one field to create your record."
+                    android:textSize="12sp"
+                    android:textColor="#1976D2"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
+            <!-- Date Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -75,55 +109,114 @@
                 android:layout_marginBottom="12dp"
                 android:elevation="1dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="DATE"
-                    android:textSize="13sp"
-                    android:textColor="#8E8E93"
-                    android:fontFamily="sans-serif"
-                    android:letterSpacing="0.02"
-                    android:layout_marginBottom="8dp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📅"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="DATE"
+                            android:textSize="11sp"
+                            android:textColor="#8E8E93"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.02" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="When did this happen?"
+                            android:textSize="10sp"
+                            android:textColor="#C7C7CC"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editTextDate"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@android:color/transparent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/input_field_bg"
                     android:focusable="false"
                     android:clickable="true"
                     android:inputType="none"
                     android:text="December 28, 2025"
-                    android:textSize="17sp"
+                    android:textSize="15sp"
                     android:textColor="#000000"
-                    android:padding="0dp"
-                    android:minHeight="28dp" />
+                    android:paddingHorizontal="12dp"
+                    android:gravity="center_vertical" />
             </LinearLayout>
 
-            <!-- Mood Section -->
+            <!-- Mood Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@android:color/white"
-                android:padding="6dp"
+                android:padding="16dp"
                 android:layout_marginBottom="12dp"
                 android:elevation="1dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="HOW ARE YOU FEELING?"
-                    android:textSize="13sp"
-                    android:textColor="#8E8E93"
-                    android:fontFamily="sans-serif"
-                    android:letterSpacing="0.02"
-                    android:layout_marginBottom="16dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎭"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="HOW ARE YOU FEELING?"
+                            android:textSize="11sp"
+                            android:textColor="#8E8E93"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.02" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Select your mood today"
+                            android:textSize="10sp"
+                            android:textColor="#C7C7CC"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
 
                     <LinearLayout
                         android:id="@+id/moodLayoutAwful"
@@ -139,10 +232,10 @@
 
                         <TextView
                             android:id="@+id/moodAwful"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:text="😢"
-                            android:textSize="32sp"
+                            android:textSize="26sp"
                             android:gravity="center"
                             android:background="@drawable/mood_button_bg" />
 
@@ -150,9 +243,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Awful"
-                            android:textSize="11sp"
+                            android:textSize="9sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginTop="6dp" />
+                            android:layout_marginTop="4dp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -169,10 +262,10 @@
 
                         <TextView
                             android:id="@+id/moodBad"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:text="😕"
-                            android:textSize="32sp"
+                            android:textSize="26sp"
                             android:gravity="center"
                             android:background="@drawable/mood_button_bg" />
 
@@ -180,9 +273,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Bad"
-                            android:textSize="11sp"
+                            android:textSize="9sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginTop="6dp" />
+                            android:layout_marginTop="4dp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -199,10 +292,10 @@
 
                         <TextView
                             android:id="@+id/moodOkay"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:text="😐"
-                            android:textSize="32sp"
+                            android:textSize="26sp"
                             android:gravity="center"
                             android:background="@drawable/mood_button_bg" />
 
@@ -210,9 +303,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Okay"
-                            android:textSize="11sp"
+                            android:textSize="9sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginTop="6dp" />
+                            android:layout_marginTop="4dp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -229,10 +322,10 @@
 
                         <TextView
                             android:id="@+id/moodGood"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:text="🙂"
-                            android:textSize="32sp"
+                            android:textSize="26sp"
                             android:gravity="center"
                             android:background="@drawable/mood_button_bg" />
 
@@ -240,9 +333,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Good"
-                            android:textSize="11sp"
+                            android:textSize="9sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginTop="6dp" />
+                            android:layout_marginTop="4dp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -259,10 +352,10 @@
 
                         <TextView
                             android:id="@+id/moodGreat"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:text="😄"
-                            android:textSize="32sp"
+                            android:textSize="26sp"
                             android:gravity="center"
                             android:background="@drawable/mood_button_bg" />
 
@@ -270,78 +363,127 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Great"
-                            android:textSize="11sp"
+                            android:textSize="9sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginTop="6dp" />
+                            android:layout_marginTop="4dp" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Health Metrics Section -->
+            <!-- Health Metrics Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@android:color/white"
+                android:paddingVertical="12dp"
                 android:layout_marginBottom="12dp"
                 android:elevation="1dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="HEALTH METRICS"
-                    android:textSize="13sp"
-                    android:textColor="#8E8E93"
-                    android:fontFamily="sans-serif"
-                    android:letterSpacing="0.02"
-                    android:paddingHorizontal="16dp"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="4dp" />
-
-                <!-- Weight -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:minHeight="44dp">
+                    android:paddingBottom="8dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⚖️"
-                        android:textSize="22sp"
-                        android:layout_marginEnd="12dp" />
+                        android:text="📊"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="10dp" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Weight"
-                        android:textSize="17sp"
-                        android:textColor="#000000" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="HEALTH METRICS"
+                            android:textSize="11sp"
+                            android:textColor="#8E8E93"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.02" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Track your daily health data (optional)"
+                            android:textSize="10sp"
+                            android:textColor="#C7C7CC"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Weight -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp">
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚖️"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Weight"
+                                android:textSize="14sp"
+                                android:textColor="#000000"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Enter your body weight in kg"
+                                android:textSize="11sp"
+                                android:textColor="#8E8E93"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
                         android:background="@drawable/input_field_bg"
+                        android:gravity="center_vertical"
                         android:paddingHorizontal="12dp">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editTextWeight"
-                            android:layout_width="60dp"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:background="@android:color/transparent"
                             android:inputType="numberDecimal"
-                            android:hint="70.5"
-                            android:textSize="17sp"
+                            android:hint="e.g., 70.5"
+                            android:textSize="15sp"
                             android:textColor="#000000"
                             android:textColorHint="#C7C7CC"
-                            android:gravity="end"
                             android:padding="0dp"
                             android:maxLines="1" />
 
@@ -349,9 +491,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="kg"
-                            android:textSize="15sp"
+                            android:textSize="14sp"
                             android:textColor="#8E8E93"
-                            android:layout_marginStart="6dp" />
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -359,54 +501,82 @@
                     android:layout_width="match_parent"
                     android:layout_height="0.5dp"
                     android:background="#E5E5EA"
-                    android:layout_marginStart="56dp" />
+                    android:layout_marginHorizontal="16dp" />
 
                 <!-- Steps -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                    android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:minHeight="44dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🚶"
-                        android:textSize="22sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Steps"
-                        android:textSize="17sp"
-                        android:textColor="#000000" />
+                    android:paddingVertical="10dp">
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚶"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Steps"
+                                android:textSize="14sp"
+                                android:textColor="#000000"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="How many steps did you walk?"
+                                android:textSize="11sp"
+                                android:textColor="#8E8E93"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
                         android:background="@drawable/input_field_bg"
+                        android:gravity="center_vertical"
                         android:paddingHorizontal="12dp">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editTextSteps"
-                            android:layout_width="80dp"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:background="@android:color/transparent"
                             android:inputType="number"
-                            android:hint="10000"
-                            android:textSize="17sp"
+                            android:hint="e.g., 10000"
+                            android:textSize="15sp"
                             android:textColor="#000000"
                             android:textColorHint="#C7C7CC"
-                            android:gravity="end"
                             android:padding="0dp"
                             android:maxLines="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="steps"
+                            android:textSize="14sp"
+                            android:textColor="#8E8E93"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -414,204 +584,329 @@
                     android:layout_width="match_parent"
                     android:layout_height="0.5dp"
                     android:background="#E5E5EA"
-                    android:layout_marginStart="56dp" />
+                    android:layout_marginHorizontal="16dp" />
 
                 <!-- Water -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                    android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:minHeight="44dp">
+                    android:paddingVertical="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="💧"
-                        android:textSize="22sp"
-                        android:layout_marginEnd="12dp" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Water"
-                        android:textSize="17sp"
-                        android:textColor="#000000" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💧"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="10dp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextWater"
-                        android:layout_width="80dp"
-                        android:layout_height="wrap_content"
-                        android:background="@android:color/transparent"
-                        android:inputType="number"
-                        android:hint="—"
-                        android:textSize="17sp"
-                        android:textColor="#000000"
-                        android:textColorHint="#C7C7CC"
-                        android:gravity="end"
-                        android:padding="0dp"
-                        android:maxLines="1" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="ml"
-                        android:textSize="17sp"
-                        android:textColor="#8E8E93"
-                        android:layout_marginStart="6dp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Water Intake"
+                                android:textSize="14sp"
+                                android:textColor="#000000"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total water consumed in ml (1 glass ≈ 250ml)"
+                                android:textSize="11sp"
+                                android:textColor="#8E8E93"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@drawable/input_field_bg"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editTextWater"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:inputType="number"
+                            android:hint="e.g., 2000"
+                            android:textSize="15sp"
+                            android:textColor="#000000"
+                            android:textColorHint="#C7C7CC"
+                            android:padding="0dp"
+                            android:maxLines="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ml"
+                            android:textSize="14sp"
+                            android:textColor="#8E8E93"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="0.5dp"
                     android:background="#E5E5EA"
-                    android:layout_marginStart="56dp" />
+                    android:layout_marginHorizontal="16dp" />
 
                 <!-- Sleep -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                    android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:minHeight="44dp">
+                    android:paddingVertical="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🌙"
-                        android:textSize="22sp"
-                        android:layout_marginEnd="12dp" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Sleep"
-                        android:textSize="17sp"
-                        android:textColor="#000000" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🌙"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="10dp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextSleep"
-                        android:layout_width="80dp"
-                        android:layout_height="wrap_content"
-                        android:background="@android:color/transparent"
-                        android:inputType="numberDecimal"
-                        android:hint="—"
-                        android:textSize="17sp"
-                        android:textColor="#000000"
-                        android:textColorHint="#C7C7CC"
-                        android:gravity="end"
-                        android:padding="0dp"
-                        android:maxLines="1" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="hrs"
-                        android:textSize="17sp"
-                        android:textColor="#8E8E93"
-                        android:layout_marginStart="6dp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sleep Duration"
+                                android:textSize="14sp"
+                                android:textColor="#000000"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total hours of sleep (e.g., 7.5 for 7h 30m)"
+                                android:textSize="11sp"
+                                android:textColor="#8E8E93"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@drawable/input_field_bg"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editTextSleep"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:inputType="numberDecimal"
+                            android:hint="e.g., 7.5"
+                            android:textSize="15sp"
+                            android:textColor="#000000"
+                            android:textColorHint="#C7C7CC"
+                            android:padding="0dp"
+                            android:maxLines="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="hours"
+                            android:textSize="14sp"
+                            android:textColor="#8E8E93"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="0.5dp"
                     android:background="#E5E5EA"
-                    android:layout_marginStart="56dp" />
+                    android:layout_marginHorizontal="16dp" />
 
                 <!-- Calories -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                    android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:minHeight="44dp">
+                    android:paddingVertical="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🔥"
-                        android:textSize="22sp"
-                        android:layout_marginEnd="12dp" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Calories"
-                        android:textSize="17sp"
-                        android:textColor="#000000" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🔥"
+                            android:textSize="18sp"
+                            android:layout_marginEnd="10dp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextCalories"
-                        android:layout_width="100dp"
-                        android:layout_height="wrap_content"
-                        android:background="@android:color/transparent"
-                        android:inputType="number"
-                        android:hint="—"
-                        android:textSize="17sp"
-                        android:textColor="#000000"
-                        android:textColorHint="#C7C7CC"
-                        android:gravity="end"
-                        android:padding="0dp"
-                        android:maxLines="1" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Calories"
+                                android:textSize="14sp"
+                                android:textColor="#000000"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total calories consumed today (1 meal ≈ 500-800)"
+                                android:textSize="11sp"
+                                android:textColor="#8E8E93"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@drawable/input_field_bg"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editTextCalories"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:inputType="number"
+                            android:hint="e.g., 2000"
+                            android:textSize="15sp"
+                            android:textColor="#000000"
+                            android:textColorHint="#C7C7CC"
+                            android:padding="0dp"
+                            android:maxLines="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="cal"
+                            android:textSize="14sp"
+                            android:textColor="#8E8E93"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Notes Section -->
+            <!-- Notes Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@android:color/white"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="16dp"
-                android:elevation="1dp">
+                android:padding="16dp"
+                android:elevation="1dp"
+                android:layout_marginBottom="12dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="NOTES"
-                    android:textSize="13sp"
-                    android:textColor="#8E8E93"
-                    android:fontFamily="sans-serif"
-                    android:letterSpacing="0.02"
-                    android:layout_marginBottom="8dp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📝"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NOTES"
+                            android:textSize="11sp"
+                            android:textColor="#8E8E93"
+                            android:fontFamily="sans-serif"
+                            android:letterSpacing="0.02" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Any additional thoughts or observations?"
+                            android:textSize="10sp"
+                            android:textColor="#C7C7CC"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editTextNotes"
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:background="@android:color/transparent"
+                    android:layout_height="80dp"
+                    android:background="@drawable/input_field_bg"
                     android:inputType="textCapSentences|textMultiLine"
                     android:gravity="top|start"
-                    android:hint="Add any notes about your day..."
-                    android:textSize="17sp"
+                    android:hint="E.g., Felt energetic after morning jog, Had a healthy breakfast..."
+                    android:textSize="14sp"
                     android:textColor="#000000"
                     android:textColorHint="#C7C7CC"
-                    android:padding="0dp"
+                    android:padding="12dp"
                     android:scrollbars="vertical" />
             </LinearLayout>
-        </LinearLayout>
-    </ScrollView>
 
-    <!-- Save Button -->
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Save Button - Fixed at Bottom -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonSave"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"
         android:text="Add Record"
-        android:textSize="17sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="@android:color/white"
         android:fontFamily="sans-serif-medium"

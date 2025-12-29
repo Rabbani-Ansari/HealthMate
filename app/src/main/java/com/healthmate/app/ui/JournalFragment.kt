@@ -4,8 +4,12 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.healthmate.app.R
@@ -13,6 +17,7 @@ import com.healthmate.app.data.HealthEntry
 import com.healthmate.app.viewmodel.HealthViewModel
 
 import com.google.android.material.chip.Chip
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.healthmate.app.viewmodel.FilterPeriod
 
 class JournalFragment : Fragment(R.layout.fragment_journal) {
@@ -23,9 +28,30 @@ class JournalFragment : Fragment(R.layout.fragment_journal) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Handle window insets for FAB positioning
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val fab = view.findViewById<FloatingActionButton>(R.id.fabAdd)
+
+            // Position FAB above bottom nav (56dp) + system bars + 16dp margin
+            val bottomMargin = 56.dpToPx() + systemBars.bottom + 16.dpToPx()
+            (fab.layoutParams as ConstraintLayout.LayoutParams).bottomMargin = bottomMargin
+            fab.requestLayout()
+
+            insets
+        }
+
         setupRecyclerView(view)
         setupFilters(view)
         observeData(view)
+    }
+
+    private fun Int.dpToPx(): Int {
+        return (this * resources.displayMetrics.density).toInt()
+    }
+
+    override fun onResume() {
+        super.onResume()
     }
 
     private fun setupRecyclerView(view: View) {
@@ -74,26 +100,10 @@ class JournalFragment : Fragment(R.layout.fragment_journal) {
     }
 
     private fun showAddEditDialog(entry: HealthEntry?) {
-        val dialog = AddEditHealthEntryDialog(entry) { date, weight, steps, water, sleep, calories, mood, notes ->
-            if (entry == null) {
-                // Should technically be handled, but Journal allows editing mostly
-                val newEntry = HealthEntry(0, date, weight, steps, water, sleep, calories, mood, notes)
-                healthViewModel.insert(newEntry)
-            } else {
-                val updatedEntry = entry.copy(
-                    date = date,
-                    weight = weight,
-                    steps = steps,
-                    waterIntake = water,
-                    sleep = sleep,
-                    calories = calories,
-                    mood = mood,
-                    notes = notes
-                )
-                healthViewModel.update(updatedEntry)
-            }
+        val bundle = android.os.Bundle().apply {
+            putParcelable("healthEntry", entry)
         }
-        dialog.show(parentFragmentManager, "AddEditHealthEntryDialog")
+        findNavController().navigate(R.id.dialog_add_edit_health_entry, bundle)
     }
 
     private fun showDeleteConfirmation(entry: HealthEntry) {

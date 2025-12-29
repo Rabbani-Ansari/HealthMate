@@ -14,7 +14,8 @@ import java.util.Date
 import java.util.Locale
 
 class GoalsAdapter(
-    private val onDeleteClick: (GoalEntry) -> Unit
+    private val onDeleteClick: (GoalEntry) -> Unit,
+    private val onItemClick: (GoalEntry) -> Unit
 ) : ListAdapter<GoalEntry, GoalsAdapter.GoalViewHolder>(GoalDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GoalViewHolder {
@@ -51,6 +52,10 @@ class GoalsAdapter(
             
             buttonDelete.setOnClickListener {
                 onDeleteClick(goal)
+            }
+
+            itemView.setOnClickListener {
+                onItemClick(goal)
             }
             
             // Cannot delete the last active DAILY goal (simple safety check, logic handled in VM)

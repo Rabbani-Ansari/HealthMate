@@ -23,4 +23,15 @@
         android:label="History"
         tools:layout="@layout/fragment_history" />
 
+    <dialog
+        android:id="@+id/dialog_add_edit_health_entry"
+        android:name="com.healthmate.app.ui.AddEditHealthEntryBottomSheet"
+        android:label="Add/Edit Health Entry"
+        tools:layout="@layout/dialog_add_edit_health_entry">
+        <argument
+            android:name="healthEntry"
+            app:argType="com.healthmate.app.data.HealthEntry"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </dialog>
 </navigation>
